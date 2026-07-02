@@ -29,6 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageId === 'servicios') {
             setTimeout(initChart, 300);
         }
+        if (pageId === 'situacion-actual') {
+            setTimeout(animateGauges, 300);
+        }
     }
 
     navLinks.forEach(link => {
@@ -227,6 +230,74 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // ==========================================
+    // 9. ANIMACIÓN DE ESCRITURA (TYPING EFFECT)
+    // ==========================================
+    const typingTextEl = document.getElementById('typing-text');
+    if (typingTextEl) {
+        const phrases = [
+            "para transformar tu negocio",
+            "para expandir tu empresa",
+            "para estar un paso por delante"
+        ];
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        let typingSpeed = 80;
+
+        function type() {
+            const currentPhrase = phrases[phraseIdx];
+            if (isDeleting) {
+                typingTextEl.textContent = currentPhrase.substring(0, charIdx - 1);
+                charIdx--;
+                typingSpeed = 40;
+            } else {
+                typingTextEl.textContent = currentPhrase.substring(0, charIdx + 1);
+                charIdx++;
+                typingSpeed = 80;
+            }
+
+            if (!isDeleting && charIdx === currentPhrase.length) {
+                isDeleting = true;
+                typingSpeed = 2000; // Pausa de 2 segundos al completar la frase
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                typingSpeed = 500; // Pausa de 0.5 segundos antes de comenzar la nueva
+            }
+
+            setTimeout(type, typingSpeed);
+        }
+        setTimeout(type, 1000);
+    }
+
+    // ==========================================
+    // 10. TOGGLE TABLA COMPARATIVA DE PLANES
+    // ==========================================
+    const toggleBtn = document.getElementById('toggleComparisonTableBtn');
+    const tableWrapper = document.getElementById('comparisonTableWrapper');
+    if (toggleBtn && tableWrapper) {
+        toggleBtn.addEventListener('click', () => {
+            const isExpanded = tableWrapper.classList.toggle('expanded');
+            if (isExpanded) {
+                toggleBtn.innerHTML = `Ocultar Detalle <i class="fa-solid fa-chevron-up"></i>`;
+            } else {
+                toggleBtn.innerHTML = `Mostrar Todo <i class="fa-solid fa-chevron-down"></i>`;
+            }
+        });
+    }
+
+    // ==========================================
+    // 11. ANIMACIÓN DE MEDIDORES (GAUGES) EN NUBE
+    // ==========================================
+    function animateGauges() {
+        const needles = document.querySelectorAll('.gauge-needle');
+        needles.forEach((needle) => {
+            // Animación suave de la aguja apuntando a la izquierda (-75 grados)
+            needle.style.transform = 'rotate(-75deg)';
+        });
+    }
 });
 
 // ==========================================
